@@ -1,6 +1,7 @@
 'use client'
-import { Card, CardHeader, CardBody, CardFooter, Button, Image } from "@nextui-org/react"
+import { Card, CardHeader, CardBody, CardFooter, Button, Image, Modal, ModalContent, ModalBody } from "@nextui-org/react"
 import Link from "next/link"
+import { useState } from "react"
 
 interface ProjectCardProps {
   title: string
@@ -19,18 +20,31 @@ export default function ProjectCard({
   githubUrl,
   imageUrl 
 }: ProjectCardProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const handleImageClick = () => {
+    setIsModalOpen(true)
+  }
+
+  const closeModal = () => {
+    setIsModalOpen(false)
+  }
   return (
-    <Card 
-      className="w-full bg-gray-100 border-2 border-gray-400 hover:border-gray-300 hover:shadow-lg duration-300 transition ease-in-out"
-      shadow="none"
-    >
-      <CardHeader className="p-0">
-        <Image
-          src={imageUrl}
-          alt={title}
-          className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-all duration-300"
-        />
-      </CardHeader>
+    <>
+      <Card 
+        className="w-full bg-gray-100 border-2 border-gray-400 hover:border-gray-300 hover:shadow-lg duration-300 transition ease-in-out"
+        shadow="none"
+      >
+        <CardHeader className="p-0">
+          <div className="w-full h-48 overflow-hidden rounded-t-lg">
+            <Image
+              src={imageUrl}
+              alt={title}
+              className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-all duration-300"
+              onClick={handleImageClick}
+            />
+          </div>
+        </CardHeader>
       <CardBody>
         <h3 className="text-xl font-bold mb-2">{title}</h3>
         <p className="text-gray-600 mb-4">{description}</p>
@@ -72,5 +86,37 @@ export default function ProjectCard({
         )}
       </CardFooter>
     </Card>
+
+    {/* Modal for full-size image */}
+    <Modal 
+      isOpen={isModalOpen} 
+      onClose={closeModal}
+      size="5xl"
+      classNames={{
+        body: "p-0",
+        base: "bg-transparent shadow-none",
+        backdrop: "bg-black/80"
+      }}
+    >
+      <ModalContent>
+        <ModalBody>
+          <div className="relative">
+            <Image
+              src={imageUrl}
+              alt={title}
+              className="w-full h-auto max-h-[90vh] object-contain"
+            />
+            <button
+              onClick={closeModal}
+              className="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition-all duration-200"
+              aria-label="Close modal"
+            >
+              ✕
+            </button>
+          </div>
+        </ModalBody>
+      </ModalContent>
+    </Modal>
+  </>
   )
 }
