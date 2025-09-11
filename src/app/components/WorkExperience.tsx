@@ -35,10 +35,14 @@ const experiences = [
 export default function WorkExperience() {
   return (
     <section className="py-16">
-      <div className="flex items-center justify-center">
-        <h2 className="sm:text-3xl md:text-xl font-bold mb-6 text-center border p-4 rounded text-gray-400 shadow-custom inline-block">
+      <div className="text-center mb-12">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-4">
           Work Experience
         </h2>
+        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full"></div>
+        <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+          Profesyonel deneyimlerim ve kariyer yolculuğum
+        </p>
       </div>
       <motion.div
         initial={{ opacity: 0, y: 100 }}
@@ -49,7 +53,7 @@ export default function WorkExperience() {
         {experiences.map((exp, index) => (
           <Card
             key={index}
-            className="bg-gray-100 h-full border-2 border-gray-400 hover:shadow-lg hover:scale-105 hover:border-gray-300 duration-300 transition ease-in-out cursor-pointer"
+            className="bg-gray-100 h-full border-2 border-gray-400 hover:shadow-lg hover:scale-[1.02] hover:border-gray-300 duration-300 transition ease-in-out cursor-pointer"
           >
             <CardHeader className="flex flex-col items-start gap-1 px-6 pt-6">
               <h3 className="text-xl font-bold text-primary">{exp.company}</h3>

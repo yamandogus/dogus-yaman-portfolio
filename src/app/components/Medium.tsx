@@ -8,6 +8,7 @@ interface MediumPost {
   title: string;
   link: string;
   image: string;
+  description?: string;
 }
 
 const mediumPosts: MediumPost[] = [
@@ -32,14 +33,21 @@ const mediumPosts: MediumPost[] = [
 ];
 
 const MediumCard: React.FC<{ post: MediumPost }> = ({ post }) => (
-  <div className="bg-gray-100 p-4 w-full h-full rounded hover:bg-gray-200 transition-colors hover:cursor-pointer hover:shadow-custom duration-300 ease-in-out">
-    <Link href={post.link} target="_blank">
-      <div className="grid grid-cols-2">
-        <div>
-          <Image src={post.image} alt="medium" width={100} height={100} />
+  <div className="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 ease-in-out hover:scale-105 overflow-hidden">
+    <Link href={post.link} target="_blank" rel="noopener noreferrer">
+      <div className="flex flex-col h-full">
+        <div className="relative w-full h-48">
+          <Image 
+            src={post.image} 
+            alt={post.title}
+            fill
+            className="object-cover"
+          />
         </div>
-        <div>
-          <p>{post.title}</p>
+        <div className="p-4 flex-grow">
+          <h3 className="text-gray-800 font-semibold text-sm md:text-base leading-tight hover:text-blue-600 transition-colors duration-200">
+            {post.title}
+          </h3>
         </div>
       </div>
     </Link>
@@ -52,14 +60,18 @@ export const Medium = () => {
       initial={{ opacity: 0, y: 100 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="my-6"
+      className="py-16"
     >
-      <div className="flex items-center justify-center">
-        <h6 className="sm:text-3xl md:text-xl font-bold mb-6 text-center border p-4 rounded text-gray-400 shadow-custom inline-block">
-          Medium Posts
-        </h6>
+      <div className="text-center mb-12">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-4">
+          Medium Articles
+        </h2>
+        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full"></div>
+        <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+          Yazılım geliştirme yolculuğumda yazdığım makaleler
+        </p>
       </div>
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center text-center text-gray-600 font-bold">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
         {mediumPosts.map((post) => (
           <MediumCard key={post.id} post={post} />
         ))}

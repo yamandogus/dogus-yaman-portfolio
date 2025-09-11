@@ -14,26 +14,28 @@ export default function HeroSection() {
           transition={{ duration: 0.5 }}
           className="flex-1 space-y-6 text-center md:text-left"
         >
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-400 sm:text-center md:text-left">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-700 sm:text-center md:text-left leading-tight tracking-tight">
             DOĞUŞ YAMAN
           </h1>
-          <h2 className="sm:text-sm md:text-2xl text-red-500 font-semibold">
-            <Typewriter
-              words={["<JUNIOR FRONTEND DEVELOPER/>", "<REACT JS DEVELOPER/>"]}
-              loop={Infinity}
-              cursor
-              cursorStyle="|"
-              typeSpeed={150}
-              deleteSpeed={50}
-              delaySpeed={1000}
-            />
-          </h2>
-          <p className="text-gray-600 text-lg max-w-2xl">
+          <div className="h-16 sm:h-12 md:h-16 flex items-center">
+            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-blue-600 font-semibold">
+              <Typewriter
+                words={["Junior Frontend Developer", "React.js Developer", "Web Developer"]}
+                loop={Infinity}
+                cursor
+                cursorStyle="|"
+                typeSpeed={100}
+                deleteSpeed={60}
+                delaySpeed={1500}
+              />
+            </h2>
+          </div>
+          <p className="text-gray-600 text-base md:text-lg max-w-2xl leading-relaxed">
             Sağlık Yönetimi geçmişine ve yazılım ile telekomünikasyon
             alanlarında deneyime sahip biri olarak, kullanıcı davranışına dair
             derin bir anlayış ve benzersiz bir bakış açısı sunuyorum. OnlyJS
             Academy&apos;de Front-End geliştirme eğitimi aldım ve bu alandaki
-            bilgimi Sürekli genişletiyorum. Öğrenmeye olan istekliliğim ve
+            bilgimi sürekli genişletiyorum. Öğrenmeye olan istekliliğim ve
             azmimle kendimi bu alanda geliştiriyorum.
           </p>
           <div className="flex items-center justify-center gap-4">

@@ -18,8 +18,10 @@ export default function Home() {
         <ServicesSection />
         <TechStack />
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center text-gray-400">
-       <h6>Doğuş Yaman © {new Date().getFullYear()}</h6>
+      <footer className="mt-16 py-8 border-t border-gray-200 text-center">
+        <p className="text-gray-500 text-sm">
+          © {new Date().getFullYear()} Doğuş Yaman. Tüm hakları saklıdır.
+        </p>
       </footer>
     </div>
   );

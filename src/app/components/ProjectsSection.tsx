@@ -109,12 +109,16 @@ const projects = [
 
 export default function ProjectsSection() {
   return (
-    <section>
-     <div className="flex items-center justify-center">
-     <h2 className="sm:text-3xl md:text-xl font-bold mb-6 text-center border p-4 rounded text-gray-400 shadow-custom inline-block">
-        Projects
-      </h2>
-     </div>
+    <section className="py-16">
+      <div className="text-center mb-12">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-4">
+          Featured Projects
+        </h2>
+        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full"></div>
+        <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+          Geliştirdiğim projeler ve çalışmalarım
+        </p>
+      </div>
         <motion.div
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
