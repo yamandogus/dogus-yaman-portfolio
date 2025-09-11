@@ -36,11 +36,11 @@ export default function WorkExperience() {
   return (
     <section className="py-16">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Work Experience
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full"></div>
-        <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+        <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full"></div>
+        <p className="text-gray-300 mt-4 max-w-2xl mx-auto">
           Profesyonel deneyimlerim ve kariyer yolculuğum
         </p>
       </div>

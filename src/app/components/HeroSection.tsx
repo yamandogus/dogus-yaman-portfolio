@@ -14,11 +14,11 @@ export default function HeroSection() {
           transition={{ duration: 0.5 }}
           className="flex-1 space-y-6 text-center md:text-left"
         >
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-700 sm:text-center md:text-left leading-tight tracking-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white sm:text-center md:text-left leading-tight tracking-tight">
             DOĞUŞ YAMAN
           </h1>
           <div className="h-16 sm:h-12 md:h-16 flex items-center">
-            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-blue-600 font-semibold">
+            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-cyan-300 font-semibold">
               <Typewriter
                 words={["Junior Frontend Developer", "React.js Developer", "Web Developer"]}
                 loop={Infinity}
@@ -30,7 +30,7 @@ export default function HeroSection() {
               />
             </h2>
           </div>
-          <p className="text-gray-600 text-base md:text-lg max-w-2xl leading-relaxed">
+          <p className="text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed">
             Sağlık Yönetimi geçmişine ve yazılım ile telekomünikasyon
             alanlarında deneyime sahip biri olarak, kullanıcı davranışına dair
             derin bir anlayış ve benzersiz bir bakış açısı sunuyorum. OnlyJS

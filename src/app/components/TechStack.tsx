@@ -437,25 +437,25 @@ const skills = {
 
 export default function TechStack() {
   return (
-    <section className="py-16">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-4">
+    <section className="py-16 w-full">
+      <div className="text-center mb-16 max-w-4xl mx-auto px-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Tech Stack
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mb-8"></div>
-        <p className="text-gray-600 max-w-2xl mx-auto mb-12">
+        <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full mb-8"></div>
+        <p className="text-gray-300 max-w-2xl mx-auto mb-12">
           Kullandığım teknolojiler ve araçlar
         </p>
       </div>
       
       <div className="mb-16">
-        <h3 className="text-xl md:text-2xl font-semibold text-gray-700 text-center mb-8">
+        <h3 className="text-xl md:text-2xl font-semibold text-white text-center mb-8">
           Programming Languages
         </h3>
-        <Marquee className="cursor-grab bg-transparent" speed={50}>
+        <Marquee className="cursor-grab bg-transparent w-full" speed={50}>
           <div className="flex gap-8 items-center px-4">
             {skills.languages.map((tech) => (
-              <div key={tech.name} className="flex items-center gap-3 bg-white rounded-lg px-4 py-3 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+              <div key={tech.name} className="flex items-center gap-3 bg-white rounded-lg px-4 py-3 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300 whitespace-nowrap">
                 <div className="flex-shrink-0">{tech.icon}</div>
                 <span className="text-gray-700 font-medium text-sm">{tech.name}</span>
               </div>
@@ -465,13 +465,13 @@ export default function TechStack() {
       </div>
 
       <div className="mb-16">
-        <h3 className="text-xl md:text-2xl font-semibold text-gray-700 text-center mb-8">
+        <h3 className="text-xl md:text-2xl font-semibold text-white text-center mb-8">
           Frameworks & Libraries
         </h3>
-        <Marquee direction="right" className="cursor-grab bg-transparent" speed={50}>
+        <Marquee direction="right" className="cursor-grab bg-transparent w-full" speed={50}>
           <div className="flex gap-8 items-center px-4">
             {skills.technologies.map((tech) => (
-              <div key={tech.name} className="flex items-center gap-3 bg-white rounded-lg px-4 py-3 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+              <div key={tech.name} className="flex items-center gap-3 bg-white rounded-lg px-4 py-3 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300 whitespace-nowrap">
                 <div className="flex-shrink-0">{tech.icon}</div>
                 <span className="text-gray-700 font-medium text-sm">{tech.name}</span>
               </div>

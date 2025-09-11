@@ -6,14 +6,14 @@ export default function ServicesSection() {
   return (
     <section className="py-16">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-700 mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           GitHub Activity
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full"></div>
-        <p className="text-gray-600 mt-4 mb-8 max-w-2xl mx-auto leading-relaxed">
+        <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full"></div>
+        <p className="text-gray-300 mt-4 mb-8 max-w-2xl mx-auto leading-relaxed">
           Repolarımı görmek istersen{" "}
           <a
-            className="text-blue-600 hover:text-blue-800 font-semibold hover:underline duration-300 transition ease-in-out"
+            className="text-cyan-300 hover:text-cyan-100 font-semibold hover:underline duration-300 transition ease-in-out"
             href="https://github.com/yamandogus"
             target="_blank"
             rel="noopener noreferrer"
@@ -22,7 +22,7 @@ export default function ServicesSection() {
           </a>{" "}
           sayfamı kontrol edebilirsin.
         </p>
-        <Button className="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <Button className="bg-gradient-to-r from-cyan-500 to-teal-500 text-white rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
           GitHub Calendar
         </Button>
         <div className="flex justify-center items-center font-bold text-gray-400 mt-8">
