@@ -34,7 +34,7 @@ export default function Navbar() {
             as={Link}
             href="https://www.linkedin.com/in/dogusyaman/"
             target="_blank"
-            className="bg-white hover:bg-blue-400 text-gray-600 hover:text-gray-900 font-medium"
+            className="bg-white hover:bg-blue-400 text-gray-600 hover:text-gray-900 font-medium transition-all ease-in-out duration-300"
           >
             LinkedIn
           </Button>
@@ -44,7 +44,7 @@ export default function Navbar() {
             as={Link}
             href="https://github.com/yamandogus"
             target="_blank"
-            className="bg-white hover:bg-black text-gray-600 hover:text-white font-medium duration-300 transition ease-in-out"
+            className="bg-white hover:bg-black text-gray-600 hover:text-white font-medium transition-all ease-in-out duration-300"
           >
             Github
           </Button>
@@ -52,8 +52,8 @@ export default function Navbar() {
         <NavbarItem>
           <Button
             as={Link}
-            href="/CV.pdf"
-            className="bg-white hover:bg-green-400 text-gray-600 hover:text-black font-medium duration-300 transition ease-in-out"
+            href="/DogusYamanCV.pdf"
+            className="bg-white hover:bg-green-400 text-gray-600 hover:text-black font-medium transition-all ease-in-out duration-300"
             download
           >
             CV <span className="hover:rotate-12 duration-300">↓</span>
