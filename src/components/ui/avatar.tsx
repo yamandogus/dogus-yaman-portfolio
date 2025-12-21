@@ -1,84 +1,50 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
+import * as AvatarPrimitive from "@radix-ui/react-avatar"
 
 import { cn } from "@/lib/utils"
 
-interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
-    glow?: boolean
-}
+const Avatar = React.forwardRef<
+  React.ElementRef<typeof AvatarPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
+>(({ className, ...props }, ref) => (
+  <AvatarPrimitive.Root
+    ref={ref}
+    className={cn(
+      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+      className
+    )}
+    {...props}
+  />
+))
+Avatar.displayName = AvatarPrimitive.Root.displayName
 
-const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-    ({ className, glow = false, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(
-                "relative flex shrink-0 overflow-hidden rounded-full",
-                glow && "ring-2 ring-primary/50 ring-offset-2 ring-offset-background animate-glow",
-                className
-            )}
-            {...props}
-        />
-    )
-)
-Avatar.displayName = "Avatar"
+const AvatarImage = React.forwardRef<
+  React.ElementRef<typeof AvatarPrimitive.Image>,
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
+>(({ className, ...props }, ref) => (
+  <AvatarPrimitive.Image
+    ref={ref}
+    className={cn("aspect-square h-full w-full", className)}
+    {...props}
+  />
+))
+AvatarImage.displayName = AvatarPrimitive.Image.displayName
 
-interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
-    asChild?: boolean
-}
+const AvatarFallback = React.forwardRef<
+  React.ElementRef<typeof AvatarPrimitive.Fallback>,
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
+>(({ className, ...props }, ref) => (
+  <AvatarPrimitive.Fallback
+    ref={ref}
+    className={cn(
+      "flex h-full w-full items-center justify-center rounded-full bg-muted",
+      className
+    )}
+    {...props}
+  />
+))
+AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 
-const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
-    ({ className, src, alt, ...props }, ref) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-            ref={ref}
-            src={src}
-            alt={alt || "Avatar"}
-            className={cn("aspect-square h-full w-full object-cover", className)}
-            {...props}
-        />
-    )
-)
-AvatarImage.displayName = "AvatarImage"
-
-interface AvatarFallbackProps extends React.HTMLAttributes<HTMLDivElement> { }
-
-const AvatarFallback = React.forwardRef<HTMLDivElement, AvatarFallbackProps>(
-    ({ className, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn(
-                "flex h-full w-full items-center justify-center rounded-full bg-muted",
-                className
-            )}
-            {...props}
-        />
-    )
-)
-AvatarFallback.displayName = "AvatarFallback"
-
-// Next.js optimized Avatar Image
-interface NextAvatarImageProps {
-    src: string
-    alt: string
-    className?: string
-    fill?: boolean
-    width?: number
-    height?: number
-    priority?: boolean
-}
-
-const NextAvatarImage = ({ src, alt, className, fill = true, priority = false, ...props }: NextAvatarImageProps) => (
-    <Image
-        src={src}
-        alt={alt}
-        fill={fill}
-        priority={priority}
-        className={cn("object-cover", className)}
-        {...props}
-    />
-)
-NextAvatarImage.displayName = "NextAvatarImage"
-
-export { Avatar, AvatarImage, AvatarFallback, NextAvatarImage }
+export { Avatar, AvatarImage, AvatarFallback }

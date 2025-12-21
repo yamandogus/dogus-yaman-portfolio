@@ -6,7 +6,6 @@ import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
 import { Mail, Linkedin, Github, FileText, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Avatar } from "@/components/ui/avatar";
 
 const socialLinks = [
   {

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "#projects", label: "Projects" },
