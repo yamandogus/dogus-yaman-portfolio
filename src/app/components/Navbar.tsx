@@ -1,9 +1,9 @@
 "use client";
 
 import { Github, Linkedin, Download, Menu, X } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
