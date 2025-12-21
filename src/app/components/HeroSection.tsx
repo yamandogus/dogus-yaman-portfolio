@@ -1,128 +1,176 @@
 "use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
+import { Mail, Linkedin, Github, FileText, ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/avatar";
+
+const socialLinks = [
+  {
+    href: "mailto:yamandogus251@gmail.com",
+    icon: Mail,
+    label: "Email",
+    color: "hover:text-red-400",
+  },
+  {
+    href: "https://www.linkedin.com/in/dogusyaman/",
+    icon: Linkedin,
+    label: "LinkedIn",
+    color: "hover:text-blue-400",
+  },
+  {
+    href: "https://github.com/yamandogus",
+    icon: Github,
+    label: "GitHub",
+    color: "hover:text-purple-400",
+  },
+];
 
 export default function HeroSection() {
   return (
-    <section className="min-h-[80vh] flex items-center justify-between">
-      <div className="flex flex-col-reverse md:flex-row items-center gap-8 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex-1 space-y-6 text-center md:text-left"
-        >
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white sm:text-center md:text-left leading-tight tracking-tight">
-            DOĞUŞ YAMAN
-          </h1>
-          <div className="h-16 sm:h-12 md:h-16 flex items-center">
-            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-cyan-300 font-semibold">
-              <Typewriter
-                words={["Junior Frontend Developer", "React.js Developer", "Web Developer"]}
-                loop={Infinity}
-                cursor
-                cursorStyle="|"
-                typeSpeed={100}
-                deleteSpeed={60}
-                delaySpeed={1500}
-              />
-            </h2>
-          </div>
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed">
-            Sağlık Yönetimi geçmişine ve yazılım ile telekomünikasyon
-            alanlarında deneyime sahip biri olarak, kullanıcı davranışına dair
-            derin bir anlayış ve benzersiz bir bakış açısı sunuyorum. OnlyJS
-            Academy&apos;de Front-End geliştirme eğitimi aldım ve bu alandaki
-            bilgimi sürekli genişletiyorum. Öğrenmeye olan istekliliğim ve
-            azmimle kendimi bu alanda geliştiriyorum.
-          </p>
-          <div className="flex items-center justify-center gap-4">
-            <Link href="mailto:yamandogus251@gmail.com" target="_blank">
-              <Image
-                width="35"
-                className="cursor-pointer hover:rotate-12 duration-300 transition all"
-                height="35"
-                src="https://img.icons8.com/color/30/gmail-new.png"
-                alt="gmail-new"
-              />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/dogusyaman/"
-              target="_blank"
-            >
-              <Image
-                width="35"
-                className="cursor-pointer hover:rotate-12 duration-300 transition all"
-                height="35"
-                src="https://img.icons8.com/fluency/48/linkedin.png"
-                alt="linkedin"
-              />
-            </Link>
-            <Link href="https://github.com/yamandogus" target="_blank">
-             <div className="bg-gray-400 rounded-full">
-             <Image
-                width="35"
-                className="cursor-pointer hover:rotate-12 duration-300 transition all text-gray-600"
-                height="35"
-                src="https://img.icons8.com/ios-glyphs/30/github.png"
-                alt="github"
-              />
-             </div>
-            </Link>
-            <a href="CV.pdf" download="CV.pdf">
-              <svg
-                width="35"
-                height="35"
-                viewBox="0 0 24 24"
-                className="cursor-pointer hover:rotate-12 duration-300 transition all fill-gray-400"
-              >
-                <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z"/>
-                <path fill="#1f2937" d="M14 2V8H20L14 2Z"/>
-                <text
-                  x="8"
-                  y="16"
-                  className="text-xs font-bold"
-                  fill="white"
-                  style={{ fontSize: '6px', fontWeight: 'bold' }}
-                >
-                  CV
-                </text>
-              </svg>
-            </a>
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex-1 flex justify-center"
-        >
+    <section className="min-h-screen flex items-center justify-center pt-20 pb-12">
+      <div className="section-container w-full">
+        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+          {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, x: 100 }}
+            initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="hidden md:block relative w-80 h-80 rounded-full overflow-hidden border-4 border-gray-200"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex-1 space-y-6 text-center lg:text-left"
           >
-            <Image
-              src="/profile.jpg"
-              alt="Doğuş Yaman"
-              fill
-              className="object-cover hover:scale-105 transition duration-300 ease-in-out"
-              priority
-            />
+            {/* Name with gradient */}
+            <div className="space-y-2">
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="text-primary font-medium text-sm sm:text-base tracking-wider uppercase"
+              >
+                Merhaba, Ben
+              </motion.p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold">
+                <span className="gradient-text">DOĞUŞ YAMAN</span>
+              </h1>
+            </div>
+
+            {/* Typewriter */}
+            <div className="h-12 sm:h-14 flex items-center justify-center lg:justify-start">
+              <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-accent font-semibold">
+                <Typewriter
+                  words={[
+                    "Junior Frontend Developer",
+                    "React.js Developer",
+                    "Next.js Developer",
+                    "Web Developer",
+                  ]}
+                  loop={Infinity}
+                  cursor
+                  cursorStyle="|"
+                  typeSpeed={80}
+                  deleteSpeed={50}
+                  delaySpeed={1500}
+                />
+              </h2>
+            </div>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0"
+            >
+              Sağlık Yönetimi geçmişine ve yazılım ile telekomünikasyon
+              alanlarında deneyime sahip biri olarak, kullanıcı davranışına dair
+              derin bir anlayış ve benzersiz bir bakış açısı sunuyorum. OnlyJS
+              Academy&apos;de Front-End geliştirme eğitimi aldım ve bu alandaki
+              bilgimi sürekli genişletiyorum.
+            </motion.p>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex flex-row items-center justify-center lg:justify-start gap-4"
+            >
+              {socialLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  target={link.href.startsWith("mailto") ? undefined : "_blank"}
+                  className={`p-3 rounded-full glass text-muted-foreground ${link.color} transition-colors duration-300`}
+                  aria-label={link.label}
+                >
+                  <link.icon className="h-5 w-5" />
+                </Link>
+              ))}
+              <Link
+                href="/DogusYamanCV.pdf"
+                download
+                className="p-3 rounded-full glass text-muted-foreground hover:text-green-400 transition-colors duration-300"
+                aria-label="Download CV"
+              >
+                <FileText className="h-5 w-5" />
+              </Link>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.7 }}
+              className="flex flex-row items-center justify-center lg:justify-start gap-4 pt-4"
+            >
+              <Button variant="default" size="xl" asChild>
+                <Link href="#projects" className="flex flex-row items-center gap-2">
+                  Projelerimi Gör
+                  <ArrowDown className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="xl" asChild>
+                <Link href="#contact" className="flex flex-row items-center gap-2">
+                  İletişime Geç
+                </Link>
+              </Button>
+            </motion.div>
           </motion.div>
-          <div className="block md:hidden relative w-[150px] h-[150px] rounded-full overflow-hidden border-4 border-gray-200">
-            <Image
-              src="/profile.jpg"
-              alt="Doğuş Yaman"
-              fill
-              className="object-cover hover:scale-105 transition duration-300 ease-in-out"
-              priority
-            />
-          </div>
-        </motion.div>
+
+          {/* Profile Image */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex-shrink-0"
+          >
+            {/* Desktop Image */}
+            <div className="hidden md:block border-4 border-border overflow-hidden">
+              <Image
+                src="/profile.jpeg"
+                alt="Doğuş Yaman"
+                width={320}
+                height={400}
+                className="w-auto h-auto max-w-[320px] max-h-[400px]"
+                priority
+              />
+            </div>
+
+            {/* Mobile Image */}
+            <div className="block md:hidden border-4 border-border overflow-hidden">
+              <Image
+                src="/profile.jpeg"
+                alt="Doğuş Yaman"
+                width={200}
+                height={250}
+                className="w-auto h-auto max-w-[200px] max-h-[250px]"
+                priority
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

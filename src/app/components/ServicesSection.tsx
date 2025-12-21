@@ -1,41 +1,82 @@
 "use client";
-import { Button } from "@nextui-org/react";
+
+import { motion } from "framer-motion";
 import GitHubCalendar from "react-github-calendar";
+import Link from "next/link";
+import { Github, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 export default function ServicesSection() {
   return (
-    <section className="py-16">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          GitHub Activity
+    <section className="section-container">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-12"
+      >
+        <h2 className="section-title">
+          <span className="gradient-text">GitHub Activity</span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full"></div>
-        <p className="text-gray-300 mt-4 mb-8 max-w-2xl mx-auto leading-relaxed">
+        <Separator gradient className="max-w-xs mx-auto mb-6" />
+        <p className="text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
           Repolarımı görmek istersen{" "}
-          <a
-            className="text-cyan-300 hover:text-cyan-100 font-semibold hover:underline duration-300 transition ease-in-out"
+          <Link
+            className="text-primary hover:text-primary/80 font-semibold hover:underline transition-colors"
             href="https://github.com/yamandogus"
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub
-          </a>{" "}
+          </Link>{" "}
           sayfamı kontrol edebilirsin.
         </p>
-        <Button className="bg-gradient-to-r from-cyan-500 to-teal-500 text-white rounded-lg px-8 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-          GitHub Calendar
+
+        <Button variant="glow" size="lg" asChild className="gap-2">
+          <Link href="https://github.com/yamandogus" target="_blank" className="flex flex-row items-center gap-2">
+            <Github className="h-5 w-5" />
+            GitHub Profile
+            <ExternalLink className="h-4 w-4" />
+          </Link>
         </Button>
-        <div className="flex justify-center items-center font-bold text-gray-400 mt-8">
-          <GitHubCalendar
-            username="yamandogus"
-            colorScheme="dark"
-            blockSize={12}
-            blockMargin={4}
-            showWeekdayLabels
-            hideColorLegend={false}
-          />
-        </div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+      >
+        <Card variant="glass" className="max-w-4xl mx-auto overflow-hidden">
+          <CardContent className="p-6 sm:p-8">
+            <div className="flex justify-center overflow-x-auto">
+              <GitHubCalendar
+                username="yamandogus"
+                colorScheme="dark"
+                blockSize={12}
+                blockMargin={4}
+                showWeekdayLabels
+                hideColorLegend={false}
+                style={{
+                  color: "hsl(var(--muted-foreground))",
+                }}
+                theme={{
+                  dark: [
+                    "hsl(var(--muted))",
+                    "hsl(217 91% 60% / 0.3)",
+                    "hsl(217 91% 60% / 0.5)",
+                    "hsl(217 91% 60% / 0.7)",
+                    "hsl(217 91% 60%)",
+                  ],
+                }}
+              />
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
     </section>
   );
 }

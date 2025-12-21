@@ -1,11 +1,29 @@
 "use client";
+
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
+import { Separator } from "@/components/ui/separator";
 
 const projects = [
-   {
+  {
+    title: "Representative Dashboard (TGB)",
+    description:
+      "Müşteri temsilcileri için geliştirilmiş, ekran geçişlerini ve manuel iş yükünü azaltan çok modüllü iç dashboard projesi. Kullanılabilirlik ve gerçek iş ihtiyaçlarına odaklanan modern bir arayüz.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Component Architecture",
+    ],
+    liveUrl: "",
+    githubUrl: "https://github.com/yamandogus",
+    imageUrl: "/representative_dashboard_placeholder.png",
+  },
+  {
     title: "Rotaly - Hotel Reservation System",
-    description: "Next.js 15, React 19, TypeScript ve PostgreSQL kullanılarak geliştirilmiş kapsamlı bir otel rezervasyon platformu. Çok dilli destek, gerçek zamanlı iletişim, AI destekli müşteri desteği, güvenli ödeme sistemi ve responsive tasarım ile 1000+ otel seçeneği sunar. JWT kimlik doğrulama, Redux state management ve Socket.IO ile modern bir rezervasyon deneyimi.",
+    description:
+      "Next.js 15, React 19, TypeScript ve PostgreSQL kullanılarak geliştirilmiş kapsamlı bir otel rezervasyon platformu. Çok dilli destek, gerçek zamanlı iletişim, AI destekli müşteri desteği, güvenli ödeme sistemi ve responsive tasarım ile 1000+ otel seçeneği sunar.",
     technologies: [
       "Next.js 15",
       "React 19",
@@ -15,7 +33,7 @@ const projects = [
       "Socket.IO",
       "Tailwind CSS",
       "Prisma ORM",
-      "OpenAI API"
+      "OpenAI API",
     ],
     liveUrl: "https://rotaly-xyz-wvbz.vercel.app/en",
     githubUrl: "https://github.com/yamandogus/Rotaly-XYZ",
@@ -40,7 +58,7 @@ const projects = [
   {
     title: "Weather Map Dashboard",
     description:
-      "Gerçek zamanlı hava durumu bilgileri sunan, interaktif bir arayüze sahip Next.js 13 ve NextUI ile geliştirilmiş modern bir hava durumu paneli. Uygulama, masaüstü ve mobil görünümler için duyarlı bir tasarıma, animasyonlu hava durumu göstergelerine ve 5 günlük ayrıntılı hava tahminlerine sahiptir.",
+      "Gerçek zamanlı hava durumu bilgileri sunan, interaktif bir arayüze sahip Next.js 13 ve NextUI ile geliştirilmiş modern bir hava durumu paneli. Uygulama, masaüstü ve mobil görünümler için duyarlı bir tasarıma sahiptir.",
     technologies: [
       "Next.js 13",
       "TypeScript",
@@ -58,7 +76,7 @@ const projects = [
   {
     title: "Chow Responsive App",
     description:
-      "Next.js ve modern web teknolojileri ile geliştirilmiş kapsamlı bir yemek sipariş platformu. Kullanıcılar hesap oluşturabilir, restoranları keşfedebilir ve siparişlerini yönetebilir. NextUI ve Tailwind CSS ile modern bir arayüz, Next Auth ile güvenli kimlik doğrulama sistemi sunulmuştur.",
+      "Next.js ve modern web teknolojileri ile geliştirilmiş kapsamlı bir yemek sipariş platformu. Kullanıcılar hesap oluşturabilir, restoranları keşfedebilir ve siparişlerini yönetebilir.",
     technologies: [
       "Next.js 15",
       "TypeScript",
@@ -68,7 +86,6 @@ const projects = [
       "Next Auth",
       "Framer Motion",
       "Swiper.js",
-      "FontAwesome",
     ],
     liveUrl: "https://chow-responsive-app.vercel.app/",
     githubUrl: "https://github.com/yamandogus/chow-responsive-app.git",
@@ -77,7 +94,7 @@ const projects = [
   {
     title: "LingoNote - Mobile Note App",
     description:
-      "React Native, Expo ve TypeScript kullanılarak geliştirilmiş kullanıcı dostu bir mobil not alma uygulaması. Kullanıcılar notlarını renkli kategorilere ayırabilir, etiketlerle düzenleyebilir ve istatistiklerini takip edebilir. Koyu/açık tema desteği, iOS ve Android uyumluluğu ile cross-platform deneyim sunar. React Navigation ve NativeWind ile modern mobil arayüz tasarımı.",
+      "React Native, Expo ve TypeScript kullanılarak geliştirilmiş kullanıcı dostu bir mobil not alma uygulaması. Kullanıcılar notlarını renkli kategorilere ayırabilir, etiketlerle düzenleyebilir ve istatistiklerini takip edebilir.",
     technologies: [
       "React Native",
       "Expo",
@@ -85,7 +102,6 @@ const projects = [
       "React Navigation",
       "NativeWind",
       "Expo Linear Gradient",
-      "React Native Toast"
     ],
     liveUrl: "",
     githubUrl: "https://github.com/yamandogus/LingoNote.git",
@@ -101,40 +117,15 @@ const projects = [
     imageUrl: "/starwars.png",
   },
   {
-    title: "Responsive Web Design",
-    description:
-      "Bu proje, Figma tasarımını HTML, Sass ve Bootstrap kullanarak koda dökmeyi amaçlamaktadır. Tasarımın görsel olarak etkileyici olması hedeflenmiştir. Teknik açıdan zorlayıcı bir proje olmasa da belirli teknik detaylar konusunda yardıma ihtiyaç duyulabilir.",
-    technologies: ["HTML", "CSS/SCSS", "CSS", "Bootstrap"],
-    liveUrl: "https://nefa-responsive-web.vercel.app/",
-    githubUrl: "https://github.com/yamandogus/Nefa-Responsive-Web.git",
-    imageUrl: "/responsive-web.png",
-  },
-  {
-    title: "Placeholder-React",
-    description:
-      "TypeScript, Bootstrap ve React-Router kullanarak özel bir Placeholder API klonu geliştirdim. Bu uygulama, belirli bir kullanıcıya ait gönderileri ve albümleri görüntüler. Ayrıca kullanıcıların gönderileri beğenmelerine ve kaydetmelerine olanak tanıyarak bunları localStorage'a kaydetmelerini sağlar.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "SCSS",
-      "Bootstrap",
-      "Zustand",
-      "Styled Components",
-    ],
-    liveUrl: "https://placeholder-react-api.vercel.app/",
-    githubUrl: "https://github.com/yamandogus/placeholder-react",
-    imageUrl: "/placeholder.png",
-  },
-  {
     title: "GEMİNİ-APİ-CHATBOX",
-    description: "Next.js ve Google'ın Gemini AI teknolojisi ile geliştirilmiş modern bir yapay zeka sohbet uygulaması. Kullanıcılar yapay zeka ile etkileşime girebilir, sohbetlerini kaydedebilir ve yönetebilir. Karanlık/aydınlık tema desteği ve gradient animasyonları ile modern bir kullanıcı deneyimi sunar.",
+    description:
+      "Next.js ve Google'ın Gemini AI teknolojisi ile geliştirilmiş modern bir yapay zeka sohbet uygulaması. Kullanıcılar yapay zeka ile etkileşime girebilir, sohbetlerini kaydedebilir ve yönetebilir.",
     technologies: [
       "Next.js 14",
       "TypeScript",
       "Tailwind CSS",
       "Google Gemini AI",
       "HeroUI",
-      "React Simple Typewriter"
     ],
     liveUrl: "https://gemine-api-chatbox.vercel.app/",
     githubUrl: "https://github.com/yamandogus/gemine-api-chatbox",
@@ -142,28 +133,58 @@ const projects = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
+
 export default function ProjectsSection() {
   return (
-    <section className="py-16">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Featured Projects
+    <section id="projects" className="section-container">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-16"
+      >
+        <h2 className="section-title">
+          <span className="gradient-text">Featured Projects</span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full"></div>
-        <p className="text-gray-300 mt-4 max-w-2xl mx-auto">
-          Geliştirdiğim projeler ve çalışmalarım
+        <Separator gradient className="max-w-xs mx-auto mb-6" />
+        <p className="text-muted-foreground max-w-2xl mx-auto">
+          Geliştirdiğim projeler ve çalışmalarım. Her biri farklı teknolojiler
+          ve yaklaşımlarla oluşturulmuş özenli tasarımlar.
         </p>
-      </div>
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {projects.map((project) => (
-            <ProjectCard key={project.title} {...project} />
-          ))}
-        </motion.div>
+      </motion.div>
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        {projects.map((project) => (
+          <motion.div key={project.title} variants={itemVariants}>
+            <ProjectCard {...project} />
+          </motion.div>
+        ))}
+      </motion.div>
     </section>
   );
 }

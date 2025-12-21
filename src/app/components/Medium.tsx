@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 interface MediumPost {
   id: number;
@@ -33,49 +38,80 @@ const mediumPosts: MediumPost[] = [
 ];
 
 const MediumCard: React.FC<{ post: MediumPost }> = ({ post }) => (
-  <div className="bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 ease-in-out hover:scale-105 overflow-hidden">
+  <Card variant="glass" className="group overflow-hidden h-full">
     <Link href={post.link} target="_blank" rel="noopener noreferrer">
-      <div className="flex flex-col h-full">
-        <div className="relative w-full h-48">
-          <Image 
-            src={post.image} 
-            alt={post.title}
-            fill
-            className="object-cover"
-          />
-        </div>
-        <div className="p-4 flex-grow">
-          <h3 className="text-gray-800 font-semibold text-sm md:text-base leading-tight hover:text-blue-600 transition-colors duration-200">
-            {post.title}
-          </h3>
+      <div className="relative w-full h-48 overflow-hidden">
+        <Image
+          src={post.image}
+          alt={post.title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
+        <div className="absolute top-4 right-4 p-2 rounded-full bg-background/80 text-foreground opacity-0 group-hover:opacity-100 transition-opacity">
+          <ExternalLink className="h-4 w-4" />
         </div>
       </div>
+      <CardContent className="p-4">
+        <h3 className="text-foreground font-semibold text-sm md:text-base leading-tight group-hover:text-primary transition-colors duration-200">
+          {post.title}
+        </h3>
+      </CardContent>
     </Link>
-  </div>
+  </Card>
 );
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
 
 export const Medium = () => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       className="py-16"
     >
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Medium Articles
+        <h2 className="text-2xl md:text-3xl font-bold mb-4">
+          <span className="gradient-text">Medium Articles</span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-400 mx-auto rounded-full"></div>
-        <p className="text-gray-300 mt-4 max-w-2xl mx-auto">
+        <Separator gradient className="max-w-xs mx-auto mb-6" />
+        <p className="text-muted-foreground max-w-2xl mx-auto">
           Yazılım geliştirme yolculuğumda yazdığım makaleler
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+      >
         {mediumPosts.map((post) => (
-          <MediumCard key={post.id} post={post} />
+          <motion.div key={post.id} variants={itemVariants}>
+            <MediumCard post={post} />
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </motion.div>
   );
 };

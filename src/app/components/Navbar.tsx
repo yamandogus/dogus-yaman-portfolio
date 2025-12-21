@@ -1,65 +1,158 @@
 "use client";
-import {
-  Navbar as NextUINavbar,
-  NavbarContent,
-  NavbarItem,
-  Button,
-} from "@nextui-org/react";
+
+import { Github, Linkedin, Download, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const navLinks = [
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#tech-stack", label: "Tech Stack" },
+];
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <NextUINavbar
-      maxWidth="2xl"
-      position="sticky"
-      className="w-full rounded-xl mt-2 bg-transparent"
+    <motion.nav
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="fixed top-0 left-0 right-0 z-50"
     >
-      <NavbarContent className="w-full sm:w-auto basis-1/3">
-        <NavbarItem className="w-full flex justify-center sm:justify-start cursor-pointer">
-          <p className="text-gray-400 cursor-pointer font-semibold ">
-            <span className="text-xl text-blue-500 font-bold">&lt;</span>
-            FRONT
-            <span className="text-xl text-red-500 font-bold">/</span>END
-            DEVELOPER
-            <span className="text-xl text-blue-500 font-bold">&gt;</span>
-          </p>
-        </NavbarItem>
-      </NavbarContent>
-      <NavbarContent
-        className="hidden sm:flex basis-1/3 justify-end"
-        justify="end"
-      >
-        <NavbarItem>
+      <div className="mx-auto max-w-7xl px-4 py-3">
+        <div className="glass rounded-2xl px-6 py-3 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="group">
+            <span className="text-muted-foreground font-semibold text-sm sm:text-base">
+              <span className="text-primary text-lg font-bold">&lt;</span>
+              <span className="group-hover:text-foreground transition-colors">FRONT</span>
+              <span className="text-secondary text-lg font-bold">/</span>
+              <span className="group-hover:text-foreground transition-colors">END</span>
+              <span className="text-primary text-lg font-bold">&gt;</span>
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-2">
+            {navLinks.map((link) => (
+              <Button
+                key={link.href}
+                variant="ghost"
+                size="sm"
+                asChild
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <Link href={link.href}>{link.label}</Link>
+              </Button>
+            ))}
+          </div>
+
+          {/* Desktop CTA Buttons */}
+          <div className="hidden md:flex items-center gap-2">
+            <Button
+              variant="glass"
+              size="sm"
+              asChild
+              className="gap-2"
+            >
+              <Link
+                href="https://www.linkedin.com/in/dogusyaman/"
+                target="_blank"
+                className="flex flex-row items-center gap-2"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </Link>
+            </Button>
+            <Button
+              variant="glass"
+              size="sm"
+              asChild
+              className="gap-2"
+            >
+              <Link href="https://github.com/yamandogus" target="_blank" className="flex flex-row items-center gap-2">
+                <Github className="h-4 w-4" />
+                GitHub
+              </Link>
+            </Button>
+            <Button
+              variant="default"
+              size="sm"
+              asChild
+              className="gap-2"
+            >
+              <Link href="/DogusYamanCV.pdf" download className="flex flex-row items-center gap-2">
+                <Download className="h-4 w-4" />
+                CV
+              </Link>
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button */}
           <Button
-            as={Link}
-            href="https://www.linkedin.com/in/dogusyaman/"
-            target="_blank"
-            className="bg-white hover:bg-blue-400 text-gray-600 hover:text-gray-900 font-medium transition-all ease-in-out duration-300"
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setIsOpen(!isOpen)}
           >
-            LinkedIn
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
-        </NavbarItem>
-        <NavbarItem>
-          <Button
-            as={Link}
-            href="https://github.com/yamandogus"
-            target="_blank"
-            className="bg-white hover:bg-black text-gray-600 hover:text-white font-medium transition-all ease-in-out duration-300"
-          >
-            Github
-          </Button>
-        </NavbarItem>
-        <NavbarItem>
-          <Button
-            as={Link}
-            href="/DogusYamanCV.pdf"
-            className="bg-white hover:bg-green-400 text-gray-600 hover:text-black font-medium transition-all ease-in-out duration-300"
-            download
-          >
-            CV <span className="hover:rotate-12 duration-300">↓</span>
-          </Button>
-        </NavbarItem>
-      </NavbarContent>
-    </NextUINavbar>
+        </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden mt-2"
+            >
+              <div className="glass rounded-2xl p-4 space-y-2">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="block py-2 px-4 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="pt-2 border-t border-border flex flex-wrap gap-2">
+                  <Button variant="glass" size="sm" asChild className="flex-1">
+                    <Link
+                      href="https://www.linkedin.com/in/dogusyaman/"
+                      target="_blank"
+                      className="flex flex-row items-center justify-center gap-2"
+                    >
+                      <Linkedin className="h-4 w-4" />
+                      LinkedIn
+                    </Link>
+                  </Button>
+                  <Button variant="glass" size="sm" asChild className="flex-1">
+                    <Link href="https://github.com/yamandogus" target="_blank" className="flex flex-row items-center justify-center gap-2">
+                      <Github className="h-4 w-4" />
+                      GitHub
+                    </Link>
+                  </Button>
+                  <Button variant="default" size="sm" asChild className="w-full">
+                    <Link href="/DogusYamanCV.pdf" download className="flex flex-row items-center justify-center gap-2">
+                      <Download className="h-4 w-4" />
+                      Download CV
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.nav>
   );
 }

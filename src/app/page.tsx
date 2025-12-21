@@ -1,35 +1,25 @@
-'use client'
-
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
-import ServicesSection from "./components/ServicesSection";
 import ProjectsSection from "./components/ProjectsSection";
-import TechStack from "./components/TechStack";
 import WorkExperience from "./components/WorkExperience";
+import TechStack from "./components/TechStack";
+import ServicesSection from "./components/ServicesSection";
+import GitHubProfile from "./components/GitHubProfile";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <>
-      {/* Container sections with max-w-7xl */}
-      <div className="max-w-7xl mx-auto px-4">
-        <Navbar />
+    <main className="min-h-screen">
+      <Navbar />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <HeroSection />
         <ProjectsSection />
         <WorkExperience />
+        <TechStack />
         <ServicesSection />
+        <GitHubProfile />
       </div>
-      
-      {/* Full-width TechStack section */}
-      <TechStack />
-      
-      {/* Footer */}
-      <div className="max-w-7xl mx-auto px-4">
-        <footer className="mt-16 py-8 border-t border-gray-600 text-center">
-          <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Doğuş Yaman.
-          </p>
-        </footer>
-      </div>
-    </>
+      <Footer />
+    </main>
   );
 }
