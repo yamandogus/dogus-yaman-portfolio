@@ -35,7 +35,7 @@ export default function ServicesSection() {
           sayfamı kontrol edebilirsin.
         </p>
 
-        <Button variant="glow" size="lg" asChild className="gap-2">
+        <Button variant="glow" size="lg" className="gap-2">
           <Link href="https://github.com/yamandogus" target="_blank" className="flex flex-row items-center gap-2">
             <Github className="h-5 w-5" />
             GitHub Profile

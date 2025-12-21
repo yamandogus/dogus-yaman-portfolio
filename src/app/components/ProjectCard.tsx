@@ -77,7 +77,7 @@ export default function ProjectCard({
         {/* Footer */}
         <CardFooter className="p-5 pt-0 gap-3">
           {liveUrl && (
-            <Button variant="default" size="sm" asChild className="flex-1">
+            <Button variant="default" size="sm" className="flex-1">
               <Link href={liveUrl} target="_blank" className="flex flex-row items-center justify-center gap-2">
                 <ExternalLink className="h-4 w-4" />
                 <span className="text-xs">Live Demo</span>
@@ -85,7 +85,7 @@ export default function ProjectCard({
             </Button>
           )}
           {githubUrl && (
-            <Button variant="outline" size="sm" asChild className="flex-1">
+            <Button variant="outline" size="sm" className="flex-1">
               <Link href={githubUrl} target="_blank" className="flex flex-row items-center justify-center gap-2">
                 <Github className="h-4 w-4" />
                 <span className="text-xs">Code</span>

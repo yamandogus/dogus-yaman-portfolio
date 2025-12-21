@@ -125,17 +125,17 @@ export default function HeroSection() {
               transition={{ duration: 0.5, delay: 0.7 }}
               className="flex flex-row items-center justify-center lg:justify-start gap-4 pt-4"
             >
-              <Button variant="default" size="xl" asChild>
-                <Link href="#projects" className="flex flex-row items-center gap-2">
+              <Link href="#projects">
+                <Button variant="default" size="xl" className="flex flex-row items-center gap-2">
                   Projelerimi Gör
                   <ArrowDown className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="xl" asChild>
-                <Link href="#contact" className="flex flex-row items-center gap-2">
+                </Button>
+              </Link>
+              <Link href="#contact">
+                <Button variant="outline" size="xl" className="flex flex-row items-center gap-2">
                   İletişime Geç
-                </Link>
-              </Button>
+                </Button>
+              </Link>
             </motion.div>
           </motion.div>
 
@@ -147,7 +147,7 @@ export default function HeroSection() {
             className="flex-shrink-0"
           >
             {/* Desktop Image */}
-            <div className="hidden md:block border-4 border-border overflow-hidden">
+            <div className="hidden md:block border-1 border-border rounded-lg overflow-hidden">
               <Image
                 src="/profile.jpeg"
                 alt="Doğuş Yaman"
@@ -159,7 +159,7 @@ export default function HeroSection() {
             </div>
 
             {/* Mobile Image */}
-            <div className="block md:hidden border-4 border-border overflow-hidden">
+            <div className="block md:hidden border-1 border-border rounded-lg overflow-hidden">
               <Image
                 src="/profile.jpeg"
                 alt="Doğuş Yaman"

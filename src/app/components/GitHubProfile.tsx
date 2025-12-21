@@ -80,7 +80,7 @@ export default function GitHubProfile() {
                                                 @{stats?.login}
                                             </h3>
                                             <p className="text-muted-foreground text-sm">
-                                                Full Stack Developer
+                                                Frontend Developer
                                             </p>
                                         </div>
                                     </div>
@@ -93,7 +93,7 @@ export default function GitHubProfile() {
                                     </div>
 
                                     {/* Button */}
-                                    <Button variant="default" asChild className="gap-2">
+                                    <Button variant="default" className="gap-2">
                                         <Link
                                             href={stats?.html_url || "https://github.com/yamandogus"}
                                             target="_blank"

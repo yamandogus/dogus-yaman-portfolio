@@ -43,7 +43,6 @@ export default function Navbar() {
                 key={link.href}
                 variant="ghost"
                 size="sm"
-                asChild
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Link href={link.href}>{link.label}</Link>
@@ -56,7 +55,6 @@ export default function Navbar() {
             <Button
               variant="glass"
               size="sm"
-              asChild
               className="gap-2"
             >
               <Link
@@ -71,7 +69,6 @@ export default function Navbar() {
             <Button
               variant="glass"
               size="sm"
-              asChild
               className="gap-2"
             >
               <Link href="https://github.com/yamandogus" target="_blank" className="flex flex-row items-center gap-2">
@@ -82,7 +79,6 @@ export default function Navbar() {
             <Button
               variant="default"
               size="sm"
-              asChild
               className="gap-2"
             >
               <Link href="/DogusYamanCV.pdf" download className="flex flex-row items-center gap-2">
@@ -125,7 +121,7 @@ export default function Navbar() {
                   </Link>
                 ))}
                 <div className="pt-2 border-t border-border flex flex-wrap gap-2">
-                  <Button variant="glass" size="sm" asChild className="flex-1">
+                  <Button variant="glass" size="sm" className="flex-1">
                     <Link
                       href="https://www.linkedin.com/in/dogusyaman/"
                       target="_blank"
@@ -135,13 +131,13 @@ export default function Navbar() {
                       LinkedIn
                     </Link>
                   </Button>
-                  <Button variant="glass" size="sm" asChild className="flex-1">
+                  <Button variant="glass" size="sm" className="flex-1">
                     <Link href="https://github.com/yamandogus" target="_blank" className="flex flex-row items-center justify-center gap-2">
                       <Github className="h-4 w-4" />
                       GitHub
                     </Link>
                   </Button>
-                  <Button variant="default" size="sm" asChild className="w-full">
+                  <Button variant="default" size="sm" className="w-full">
                     <Link href="/DogusYamanCV.pdf" download className="flex flex-row items-center justify-center gap-2">
                       <Download className="h-4 w-4" />
                       Download CV
