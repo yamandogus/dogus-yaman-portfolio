@@ -7,9 +7,21 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#tech-stack", label: "Tech Stack" },
+  { 
+    href: "#projects", 
+    label: "Projects",
+    description: "Geliştirdiğim projeleri ve çalışmalarımı görüntüle"
+  },
+  { 
+    href: "#experience", 
+    label: "Experience",
+    description: "İş deneyimlerim ve kariyer geçmişimi incele"
+  },
+  { 
+    href: "#tech-stack", 
+    label: "Tech Stack",
+    description: "Kullandığım teknolojiler ve araçları keşfet"
+  },
 ];
 
 export default function Navbar() {
@@ -38,14 +50,22 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-2">
             {navLinks.map((link) => (
-              <Button
-                key={link.href}
-                variant="ghost"
-                size="sm"
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <Link href={link.href}>{link.label}</Link>
-              </Button>
+              <div key={link.href} className="group relative">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <Link href={link.href}>{link.label}</Link>
+                </Button>
+                {/* Tooltip */}
+                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block z-50">
+                  <div className="glass rounded-lg px-3 py-2 text-xs text-foreground whitespace-nowrap shadow-lg border border-border/50">
+                    {link.description}
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-border/50"></div>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
 
@@ -88,14 +108,24 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+          <div className="md:hidden relative group">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Menüyü kapat" : "Menüyü aç"}
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+            {!isOpen && (
+              <div className="absolute right-0 top-full mt-2 hidden group-hover:block z-50">
+                <div className="glass rounded-lg px-3 py-2 text-xs text-foreground whitespace-nowrap shadow-lg border border-border/50">
+                  Menüyü açmak için tıklayın
+                  <div className="absolute right-4 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-border/50"></div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -113,10 +143,18 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="block py-2 px-4 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                    className="block py-2 px-4 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors group"
                     onClick={() => setIsOpen(false)}
                   >
-                    {link.label}
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium">{link.label}</span>
+                      <span className="text-xs text-muted-foreground/70 group-hover:text-muted-foreground transition-colors">
+                        →
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground/60 mt-1">
+                      {link.description}
+                    </p>
                   </Link>
                 ))}
                 <div className="pt-2 border-t border-border flex flex-wrap gap-2">

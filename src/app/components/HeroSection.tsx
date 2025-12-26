@@ -60,10 +60,9 @@ export default function HeroSection() {
               <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl text-accent font-semibold">
                 <Typewriter
                   words={[
-                    "Junior Frontend Developer",
+                    "Frontend Developer",
                     "React.js Developer",
-                    "Next.js Developer",
-                    "Web Developer",
+                    "React Native Developer",
                   ]}
                   loop={Infinity}
                   cursor
@@ -76,18 +75,22 @@ export default function HeroSection() {
             </div>
 
             {/* Description */}
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0 px-2 sm:px-0"
+              className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0 px-2 sm:px-0 space-y-3"
             >
-              Sağlık Yönetimi geçmişine ve yazılım ile telekomünikasyon
-              alanlarında deneyime sahip biri olarak, kullanıcı davranışına dair
-              derin bir anlayış ve benzersiz bir bakış açısı sunuyorum. OnlyJS
-              Academy&apos;de Front-End geliştirme eğitimi aldım ve bu alandaki
-              bilgimi sürekli genişletiyorum.
-            </motion.p>
+              <p>
+                Sağlık yönetimi geçmişim ve kullanıcı odaklı arayüz geliştirme tutkum sayesinde, her projede kullanıcı deneyimini ön planda tutuyorum. Turkcell&apos;de müşteri temsilcisi olarak edindiğim deneyim, güçlü iletişim ve problem çözme becerileri geliştirmeme yardımcı oldu ve kariyerimi frontend geliştirmeye yönlendirmeme neden oldu.
+              </p>
+              <p>
+                OnlyJS Academy ve çeşitli staj deneyimlerim sayesinde React, Next.js, TypeScript, Tailwind CSS, Material UI ve Shadcn/ui gibi modern web teknolojileriyle pratik deneyim kazandım. Projelerimde, responsive, kullanıcı dostu ve erişilebilir arayüzler oluşturmaya odaklanıyorum; Zustand ve React Hook Form gibi araçlarla sürdürülebilir ve dinamik frontend yapıları kuruyorum.
+              </p>
+              <p>
+                Sürekli öğrenme ve kendimi geliştirme motivasyonumla, çalıştığım her projede daha etkili ve yaratıcı çözümler sunmayı hedefliyorum.
+              </p>
+            </motion.div>
 
             {/* Social Links */}
             <motion.div
